@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-graphite-950: #16181a;
+  --color-graphite-900: #1f2225;
+  --color-graphite-800: #2b2f33;
+  --color-graphite-700: #3a3f45;
+  --color-bone: #f3efe7;
+  --color-bone-dim: #e7e1d4;
+  --color-amber: #e3a33b;
+  --color-amber-dim: #b9812c;
+  --color-rust: #b54a34;
+  --color-steel: #5c6773;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-graphite-950);
+  color: var(--color-bone);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.input {
+  width: 100%;
+  background-color: var(--color-graphite-800);
+  border: 1px solid var(--color-graphite-700);
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-bone);
+}
+.input:focus {
+  outline: none;
+  border-color: var(--color-amber);
+}
+.input::placeholder {
+  color: color-mix(in srgb, var(--color-bone-dim) 50%, transparent);
+}
+
+/* chalk-tally streak marks */
+.tally-mark {
+  width: 3px;
+  border-radius: 1px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-graphite-900);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-graphite-700);
+  border-radius: 6px;
+}
