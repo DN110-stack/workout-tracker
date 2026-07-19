@@ -1,0 +1,9 @@
+# Pin your runtime version(s) here. Delete lines that don't apply.
+# CODING_STANDARDS.md §2 requires this — unpinned versions are config drift
+# waiting to happen (works on my machine, breaks in CI).
+#
+# Node (asdf/nvm/fnm compatible):
+node 22.11.0
+#
+# Python (asdf/pyenv compatible):
+# python 3.12.7

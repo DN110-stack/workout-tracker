@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # This workflow assumes Node by default (setup-node below).
+      # If your stack is Python/other, swap this step and the audit step —
+      # scripts/check.sh already auto-detects, this job just needs to match.
+      - uses: actions/setup-node@v4
+        if: hashFiles('package.json') != ''
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install deps
+        if: hashFiles('package.json') != ''
+        run: npm ci
+
+      - name: Quality gates
+        run: ./scripts/check.sh
+
+      # Invariant: no known-critical CVE ships without a documented waiver.
+      - name: Dependency audit
+        if: hashFiles('package.json') != ''
+        run: npm audit --audit-level=critical
+
+  # Guards against the most common governance failure: a "temporary" exception
+  # that quietly becomes permanent because nothing was ever watching it.
+  exception-expiry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for expired STANDARDS-EXCEPTION
+        run: bash scripts/check-exceptions.sh
